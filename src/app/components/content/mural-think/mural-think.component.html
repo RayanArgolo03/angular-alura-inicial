@@ -1,0 +1,19 @@
+<section class="container">
+    <header class="header d-flex">
+        <h2 class="ff-inter">My mural</h2>
+        <button class="botao" [routerLink]="redirectRoute">
+            Add new thought
+        </button>
+        <div class="mural" *ngIf="thoughts.length > 0; else withoutThoughts">
+            <div *ngFor="let thought of thoughts">
+                <app-think [think]="thought" ></app-think>
+            </div>
+        </div>
+    </header>
+</section>
+
+<ng-template #withoutThoughts>
+    <div class="ff-inter sem-pensamentos">
+        <h1>No have thoughts!</h1>
+    </div>
+</ng-template>

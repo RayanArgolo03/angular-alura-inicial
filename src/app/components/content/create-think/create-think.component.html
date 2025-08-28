@@ -1,0 +1,129 @@
+<section class="container criar-pensamentos ff-inter">
+    <header class="header">
+        <h2>New thought here:</h2>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="saveThought()">
+        <div class="row">
+            <label for="thought">Your thought</label>
+            <input
+                formControlName="content"
+                type="text"
+                class="input"
+                name="thought"
+                id="thought"
+                placeholder="Enter with content"
+            />
+
+            <label for="audit">Audit or font</label>
+            <input
+                formControlName="author"
+                type="text"
+                class="input"
+                id="audit"
+                name="audit"
+                placeholder="Enter with an audit or font"
+            />
+            <label for="modelo">Select the card model:</label>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-4">
+                <label for="modelo1">
+                    <input
+                        formControlName="modelOption"
+                        type="radio"
+                        id="modelo1"
+                        value="modelo1"
+                    />
+                    <div class="custom-radio">
+                        <span></span>
+                    </div>
+                    <p>First model</p>
+                </label>
+
+                <div class="radio-modelo">
+                    <div class="modelo modelo1 ff-roboto-mono">
+                        <img src="/imagens/modelo1.png" alt="Aspas azuis" />
+                        <p class="conteudo">
+                            {{ getFormattedField(thought['content']) }}
+                        </p>
+                        <p class="autoria">
+                            <b>{{ getFormattedField(thought['author']) }}</b>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <label for="modelo2">
+                    <input
+                        formControlName="modelOption"
+                        type="radio"
+                        id="modelo2"
+                        value="modelo2"
+                    />
+                    <div class="custom-radio">
+                        <span></span>
+                    </div>
+                    <p>Second model</p>
+                </label>
+
+                <div class="radio-modelo">
+                    <div class="modelo modelo2 ff-roboto-mono">
+                        <img
+                            src="/imagens/modelo2.png"
+                            alt="Aspas azuis claras"
+                        />
+                        <p class="conteudo">
+                            {{ getFormattedField(thought['content']) }}
+                        </p>
+                        <p class="autoria">
+                            <b>{{ getFormattedField(thought['author']) }}</b>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col 4">
+                <label for="modelo3">
+                    <input
+                        formControlName="modelOption"
+                        type="radio"
+                        id="modelo3"
+                        value="modelo3"
+                    />
+                    <div class="custom-radio">
+                        <span></span>
+                    </div>
+                    <p>Third model</p>
+                </label>
+
+                <div class="radio-modelo">
+                    <div class="modelo modelo3 ff-roboto-mono">
+                        <img src="/imagens/modelo3.png" alt="Aspas verdes" />
+                        <p class="conteudo">
+                            {{ getFormattedField(thought['content']) }}
+                        </p>
+                        <p class="autoria">
+                            <b>{{ getFormattedField(thought['author']) }}</b>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <button
+                class="botao"
+                [disabled]="!hasThought()"
+                [ngClass]="!hasThought() ? 'botao-desativado' : 'botao'"
+            >
+                Save
+            </button>
+            <button type="button" class="botao" (click)="redirectToMural()">
+                Go to mural
+            </button>
+            <button type="button" class="botao" (click)="clearForm()">
+                Cancel
+            </button>
+        </div>
+    </form>
+</section>
